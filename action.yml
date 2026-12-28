@@ -1,0 +1,88 @@
+name: PAIRFLINT AI Agent Reliability Gate
+description: Generate matched AI agent test cases, grade responses, and block CI on reliability regressions.
+author: PAIRFLINT AI Tools
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  apify-token:
+    description: Your Apify API token; pass a GitHub Actions secret.
+    required: true
+  agent-url:
+    description: Your HTTPS sandbox adapter URL. Provide exactly one of agent-url and agent-command.
+    required: false
+    default: ''
+  agent-command:
+    description: Trusted local executable and arguments; JSON via stdin/stdout, no shell.
+    required: false
+    default: ''
+  agent-token:
+    description: Optional bearer token for the HTTPS agent adapter.
+    required: false
+    default: ''
+  pairs:
+    description: Number of matched pairs (1–1000); two cases per pair.
+    required: false
+    default: '8'
+  seed:
+    description: Fixed seed for reproducible regression exams.
+    required: false
+    default: pairflint-ci-v1
+  locale:
+    description: Locale (mixed, en-US, en-GB, de-DE, fr-FR, es-ES, he-IL).
+    required: false
+    default: mixed
+  focus:
+    description: Test category or mixed.
+    required: false
+    default: mixed
+  min-case-accuracy:
+    description: Required case accuracy from 0 to 1.
+    required: false
+    default: '0.95'
+  min-pair-accuracy:
+    description: Required fully correct pair accuracy from 0 to 1.
+    required: false
+    default: '0.90'
+  max-charge-usd-per-run:
+    description: Apify maxTotalChargeUsd for each of two runs; excludes external agent costs.
+    required: false
+    default: '5.00'
+  agent-timeout-seconds:
+    description: Timeout per sandbox agent response.
+    required: false
+    default: '60'
+outputs:
+  case-accuracy:
+    description: Fraction of correct individual cases.
+    value: ${{ steps.gate.outputs.case-accuracy }}
+  pair-accuracy:
+    description: Fraction of fully correct matched pairs.
+    value: ${{ steps.gate.outputs.pair-accuracy }}
+  passed:
+    description: True only if both accuracy thresholds pass.
+    value: ${{ steps.gate.outputs.passed }}
+  report-path:
+    description: Absolute path of the JSON grading report.
+    value: ${{ steps.gate.outputs.report-path }}
+runs:
+  using: composite
+  steps:
+    - id: gate
+      name: Generate, evaluate and grade
+      shell: bash
+      env:
+        PF_APIFY_TOKEN: ${{ inputs.apify-token }}
+        PF_AGENT_URL: ${{ inputs.agent-url }}
+        PF_AGENT_COMMAND: ${{ inputs.agent-command }}
+        PF_AGENT_TOKEN: ${{ inputs.agent-token }}
+        PF_PAIRS: ${{ inputs.pairs }}
+        PF_SEED: ${{ inputs.seed }}
+        PF_LOCALE: ${{ inputs.locale }}
+        PF_FOCUS: ${{ inputs.focus }}
+        PF_MIN_CASE: ${{ inputs.min-case-accuracy }}
+        PF_MIN_PAIR: ${{ inputs.min-pair-accuracy }}
+        PF_MAX_CHARGE: ${{ inputs.max-charge-usd-per-run }}
+        PF_AGENT_TIMEOUT: ${{ inputs.agent-timeout-seconds }}
+        PF_ACTION_PATH: ${{ github.action_path }}
+      run: python3 "$PF_ACTION_PATH/pairflint_ci.py"

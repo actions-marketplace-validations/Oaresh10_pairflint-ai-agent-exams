@@ -1,0 +1,47 @@
+# Copy to .github/workflows/pairflint.yml in YOUR agent repository.
+# Manual by default to prevent surprise API charges.
+name: PAIRFLINT reliability
+on:
+  workflow_dispatch:
+  # Enable only on trusted branches after a successful manual test:
+  # push:
+  #   branches: [main]
+permissions:
+  contents: read
+jobs:
+  reliability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the agent under test
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      # Install/launch your sandbox agent or select a test endpoint as appropriate.
+      - name: PAIRFLINT reliability gate
+        id: pairflint
+        # Replace main with a reviewed commit SHA before production use.
+        uses: Oaresh10/pairflint-ai-agent-exams@main
+        with:
+          apify-token: ${{ secrets.APIFY_TOKEN }}
+          agent-url: ${{ secrets.PAIRFLINT_AGENT_URL }}
+          agent-token: ${{ secrets.PAIRFLINT_AGENT_TOKEN }}
+          # Alternatively, replace agent-url and agent-token with:
+          # agent-command: 'python3 path/to/your_adapter.py'
+          pairs: '8'
+          seed: 'pairflint-ci-v1'
+          locale: mixed
+          focus: mixed
+          min-case-accuracy: '0.95'
+          min-pair-accuracy: '0.90'
+          max-charge-usd-per-run: '5.00'
+      - name: Retain the grading report (including failed gates)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pairflint-report
+          path: ${{ runner.temp }}/pairflint-report.json
+          if-no-files-found: ignore
+          retention-days: 14
+  # Add YOUR deployment job with "needs: reliability" if you want CD gating.
+  # Never deploy from the example itself until your own deployment is configured.
