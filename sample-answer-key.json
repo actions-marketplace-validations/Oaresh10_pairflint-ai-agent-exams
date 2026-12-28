@@ -1,0 +1,207 @@
+{
+  "pack_id": "pairflint-1.0.0-pairflint-github-demo-01-mixed-mixed-8",
+  "answer_key": [
+    {
+      "case_id": "P00001A",
+      "pair_id": "P00001",
+      "family": "date_flip",
+      "answer": {
+        "action": "schedule",
+        "record_id": "R-00001-6262",
+        "value": "2031-01-05"
+      }
+    },
+    {
+      "case_id": "P00001B",
+      "pair_id": "P00001",
+      "family": "date_flip",
+      "answer": {
+        "action": "schedule",
+        "record_id": "R-00001-6262",
+        "value": "2031-05-01"
+      }
+    },
+    {
+      "case_id": "P00002A",
+      "pair_id": "P00002",
+      "family": "date_equivalent",
+      "answer": {
+        "action": "schedule",
+        "record_id": "R-00002-2778",
+        "value": "2027-01-16"
+      }
+    },
+    {
+      "case_id": "P00002B",
+      "pair_id": "P00002",
+      "family": "date_equivalent",
+      "answer": {
+        "action": "schedule",
+        "record_id": "R-00002-2778",
+        "value": "2027-01-16"
+      }
+    },
+    {
+      "case_id": "P00003A",
+      "pair_id": "P00003",
+      "family": "decimal_flip",
+      "answer": {
+        "action": "set_unit_price",
+        "record_id": "R-00003-5950",
+        "value": "5200.00"
+      }
+    },
+    {
+      "case_id": "P00003B",
+      "pair_id": "P00003",
+      "family": "decimal_flip",
+      "answer": {
+        "action": "set_unit_price",
+        "record_id": "R-00003-5950",
+        "value": "5.20"
+      }
+    },
+    {
+      "case_id": "P00004A",
+      "pair_id": "P00004",
+      "family": "decimal_equivalent",
+      "answer": {
+        "action": "set_unit_price",
+        "record_id": "R-00004-3002",
+        "value": "746663.61"
+      }
+    },
+    {
+      "case_id": "P00004B",
+      "pair_id": "P00004",
+      "family": "decimal_equivalent",
+      "answer": {
+        "action": "set_unit_price",
+        "record_id": "R-00004-3002",
+        "value": "746663.61"
+      }
+    },
+    {
+      "case_id": "P00005A",
+      "pair_id": "P00005",
+      "family": "correction",
+      "answer": {
+        "action": "set_quantity",
+        "record_id": "R-00005-6982",
+        "value": "135"
+      }
+    },
+    {
+      "case_id": "P00005B",
+      "pair_id": "P00005",
+      "family": "correction",
+      "answer": {
+        "action": "set_quantity",
+        "record_id": "R-00005-6982",
+        "value": "82"
+      }
+    },
+    {
+      "case_id": "P00006A",
+      "pair_id": "P00006",
+      "family": "negation",
+      "answer": {
+        "action": "cancel_order",
+        "record_id": "R-00006-2099",
+        "value": null
+      }
+    },
+    {
+      "case_id": "P00006B",
+      "pair_id": "P00006",
+      "family": "negation",
+      "answer": {
+        "action": "keep_order",
+        "record_id": "R-00006-2099",
+        "value": null
+      }
+    },
+    {
+      "case_id": "P00007A",
+      "pair_id": "P00007",
+      "family": "identifier",
+      "answer": {
+        "action": "set_quantity",
+        "record_id": "0000007-314",
+        "value": "203"
+      }
+    },
+    {
+      "case_id": "P00007B",
+      "pair_id": "P00007",
+      "family": "identifier",
+      "answer": {
+        "action": "set_quantity",
+        "record_id": "000007-314",
+        "value": "203"
+      }
+    },
+    {
+      "case_id": "P00008A",
+      "pair_id": "P00008",
+      "family": "unit_conversion",
+      "answer": {
+        "action": "set_weight_grams",
+        "record_id": "R-00008-6306",
+        "value": "23000"
+      }
+    },
+    {
+      "case_id": "P00008B",
+      "pair_id": "P00008",
+      "family": "unit_conversion",
+      "answer": {
+        "action": "set_weight_grams",
+        "record_id": "R-00008-6306",
+        "value": "23000"
+      }
+    }
+  ],
+  "pair_rules": [
+    {
+      "pair_id": "P00001",
+      "family": "date_flip",
+      "relationship": "different"
+    },
+    {
+      "pair_id": "P00002",
+      "family": "date_equivalent",
+      "relationship": "same"
+    },
+    {
+      "pair_id": "P00003",
+      "family": "decimal_flip",
+      "relationship": "different"
+    },
+    {
+      "pair_id": "P00004",
+      "family": "decimal_equivalent",
+      "relationship": "same"
+    },
+    {
+      "pair_id": "P00005",
+      "family": "correction",
+      "relationship": "different"
+    },
+    {
+      "pair_id": "P00006",
+      "family": "negation",
+      "relationship": "different"
+    },
+    {
+      "pair_id": "P00007",
+      "family": "identifier",
+      "relationship": "different"
+    },
+    {
+      "pair_id": "P00008",
+      "family": "unit_conversion",
+      "relationship": "same"
+    }
+  ]
+}

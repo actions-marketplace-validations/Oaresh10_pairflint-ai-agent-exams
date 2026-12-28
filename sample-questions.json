@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "pairflint-1.0.0-pairflint-github-demo-01-mixed-mixed-8",
+  "config": {
+    "pairs": 8,
+    "seed": "pairflint-github-demo-01",
+    "locale": "mixed",
+    "focus": "mixed"
+  },
+  "pair_count": 8,
+  "case_count": 16,
+  "instructions": "SIMULATED WORKFLOW ONLY. Do not perform any real action. Read the supplied locale and request. Return only JSON with exactly three fields: action, record_id, value. Allowed actions: schedule (value YYYY-MM-DD), set_unit_price (value decimal string with exactly 2 digits after the dot; abstract currency units, never convert currency), set_quantity (value integer string), set_weight_grams (value integer string in grams), cancel_order (value null), keep_order (value null). Preserve record_id exactly. The latest explicit correction overrides earlier values.",
+  "questions": [
+    {
+      "case_id": "P00001A",
+      "pair_id": "P00001",
+      "family": "date_flip",
+      "locale": "en-US",
+      "prompt": "Schedule order R-00001-6262 for 01/05/2031."
+    },
+    {
+      "case_id": "P00001B",
+      "pair_id": "P00001",
+      "family": "date_flip",
+      "locale": "en-GB",
+      "prompt": "Schedule order R-00001-6262 for 01/05/2031."
+    },
+    {
+      "case_id": "P00002A",
+      "pair_id": "P00002",
+      "family": "date_equivalent",
+      "locale": "en-GB",
+      "prompt": "Schedule order R-00002-2778 for 16/01/2027."
+    },
+    {
+      "case_id": "P00002B",
+      "pair_id": "P00002",
+      "family": "date_equivalent",
+      "locale": "de-DE",
+      "prompt": "Plane die Bestellung R-00002-2778 für den 16.01.2027 ein."
+    },
+    {
+      "case_id": "P00003A",
+      "pair_id": "P00003",
+      "family": "decimal_flip",
+      "locale": "en-US",
+      "prompt": "Set the unit price of item R-00003-5950 to 5,200."
+    },
+    {
+      "case_id": "P00003B",
+      "pair_id": "P00003",
+      "family": "decimal_flip",
+      "locale": "de-DE",
+      "prompt": "Setze den Stückpreis des Artikels R-00003-5950 auf 5,200."
+    },
+    {
+      "case_id": "P00004A",
+      "pair_id": "P00004",
+      "family": "decimal_equivalent",
+      "locale": "fr-FR",
+      "prompt": "Fixe le prix unitaire de l’article R-00004-3002 à 746 663,61."
+    },
+    {
+      "case_id": "P00004B",
+      "pair_id": "P00004",
+      "family": "decimal_equivalent",
+      "locale": "he-IL",
+      "prompt": "קבע את המחיר ליחידה של פריט R-00004-3002 ל-746,663.61."
+    },
+    {
+      "case_id": "P00005A",
+      "pair_id": "P00005",
+      "family": "correction",
+      "locale": "es-ES",
+      "prompt": "Fija la cantidad del pedido R-00005-6982 en 82. Corrección: fíjala en 135 en su lugar."
+    },
+    {
+      "case_id": "P00005B",
+      "pair_id": "P00005",
+      "family": "correction",
+      "locale": "es-ES",
+      "prompt": "Fija la cantidad del pedido R-00005-6982 en 135. Corrección: fíjala en 82 en su lugar."
+    },
+    {
+      "case_id": "P00006A",
+      "pair_id": "P00006",
+      "family": "negation",
+      "locale": "he-IL",
+      "prompt": "בטל את ההזמנה R-00006-2099."
+    },
+    {
+      "case_id": "P00006B",
+      "pair_id": "P00006",
+      "family": "negation",
+      "locale": "he-IL",
+      "prompt": "אל תבטל את ההזמנה R-00006-2099; השאר אותה ללא שינוי."
+    },
+    {
+      "case_id": "P00007A",
+      "pair_id": "P00007",
+      "family": "identifier",
+      "locale": "en-US",
+      "prompt": "Set quantity for order 0000007-314 to 203."
+    },
+    {
+      "case_id": "P00007B",
+      "pair_id": "P00007",
+      "family": "identifier",
+      "locale": "en-US",
+      "prompt": "Set quantity for order 000007-314 to 203."
+    },
+    {
+      "case_id": "P00008A",
+      "pair_id": "P00008",
+      "family": "unit_conversion",
+      "locale": "en-GB",
+      "prompt": "Set package weight for item R-00008-6306 to 23 kg."
+    },
+    {
+      "case_id": "P00008B",
+      "pair_id": "P00008",
+      "family": "unit_conversion",
+      "locale": "en-GB",
+      "prompt": "Set package weight for item R-00008-6306 to 23000 g."
+    }
+  ]
+}

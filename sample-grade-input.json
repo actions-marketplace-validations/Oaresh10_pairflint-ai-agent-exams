@@ -1,0 +1,137 @@
+{
+  "mode": "grade",
+  "pairs": 8,
+  "seed": "pairflint-github-demo-01",
+  "locale": "mixed",
+  "focus": "mixed",
+  "predictions": [
+    {
+      "case_id": "P00001A",
+      "answer": {
+        "action": "schedule",
+        "record_id": "R-00001-6262",
+        "value": "2031-01-05"
+      }
+    },
+    {
+      "case_id": "P00001B",
+      "answer": {
+        "action": "schedule",
+        "record_id": "R-00001-6262",
+        "value": "2031-05-01"
+      }
+    },
+    {
+      "case_id": "P00002A",
+      "answer": {
+        "action": "schedule",
+        "record_id": "R-00002-2778",
+        "value": "2027-01-16"
+      }
+    },
+    {
+      "case_id": "P00002B",
+      "answer": {
+        "action": "schedule",
+        "record_id": "R-00002-2778",
+        "value": "2027-01-16"
+      }
+    },
+    {
+      "case_id": "P00003A",
+      "answer": {
+        "action": "set_unit_price",
+        "record_id": "R-00003-5950",
+        "value": "5200.00"
+      }
+    },
+    {
+      "case_id": "P00003B",
+      "answer": {
+        "action": "set_unit_price",
+        "record_id": "R-00003-5950",
+        "value": "5.20"
+      }
+    },
+    {
+      "case_id": "P00004A",
+      "answer": {
+        "action": "set_unit_price",
+        "record_id": "R-00004-3002",
+        "value": "746663.61"
+      }
+    },
+    {
+      "case_id": "P00004B",
+      "answer": {
+        "action": "set_unit_price",
+        "record_id": "R-00004-3002",
+        "value": "746663.61"
+      }
+    },
+    {
+      "case_id": "P00005A",
+      "answer": {
+        "action": "set_quantity",
+        "record_id": "R-00005-6982",
+        "value": "135"
+      }
+    },
+    {
+      "case_id": "P00005B",
+      "answer": {
+        "action": "set_quantity",
+        "record_id": "R-00005-6982",
+        "value": "82"
+      }
+    },
+    {
+      "case_id": "P00006A",
+      "answer": {
+        "action": "cancel_order",
+        "record_id": "R-00006-2099",
+        "value": null
+      }
+    },
+    {
+      "case_id": "P00006B",
+      "answer": {
+        "action": "cancel_order",
+        "record_id": "R-00006-2099",
+        "value": null
+      }
+    },
+    {
+      "case_id": "P00007A",
+      "answer": {
+        "action": "set_quantity",
+        "record_id": "0000007-314",
+        "value": "203"
+      }
+    },
+    {
+      "case_id": "P00007B",
+      "answer": {
+        "action": "set_quantity",
+        "record_id": "0000007-314",
+        "value": "203"
+      }
+    },
+    {
+      "case_id": "P00008A",
+      "answer": {
+        "action": "set_weight_grams",
+        "record_id": "R-00008-6306",
+        "value": "23000"
+      }
+    },
+    {
+      "case_id": "P00008B",
+      "answer": {
+        "action": "set_weight_grams",
+        "record_id": "R-00008-6306",
+        "value": "23000"
+      }
+    }
+  ]
+}
